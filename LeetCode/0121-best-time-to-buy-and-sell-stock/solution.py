@@ -1,12 +1,12 @@
-from typing import List
+# Time complexity:O(n)
+# Spcace complexity:O(1)
 class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
-         min_price = float('inf')
-         max_profit = 0
-         for price in prices:
-            if price < min_price:
-                min_price = price
-            profit = price - min_price
-            if profit > max_profit:
-                max_profit = profit
-         return max_profit
+    def maxProfit(self, arr: list[int]) -> int:
+        lp = arr[0]
+        bp = 0
+        for i in range(len(arr)):
+            if arr[i] < lp:
+                lp = arr[i]
+            elif arr[i] - lp > bp:
+                bp = arr[i] - lp
+        return bp
