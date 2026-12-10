@@ -1,10 +1,10 @@
+#Time complexity:O(n)
+#Space complexity:O(n)
 class Solution:
     def containsDuplicate(self, nums: list[int]) -> bool:
-        s = set()
-
-        for x in nums:
-            if x in s:
+        hm = {}
+        for i in range(len(nums)):
+            if nums[i] in hm:
                 return True
-            s.add(x)
-
+            hm[nums[i]] = 1
         return False
