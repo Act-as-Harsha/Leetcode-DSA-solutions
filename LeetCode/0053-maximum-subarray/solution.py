@@ -1,0 +1,12 @@
+#TimeComplexity:O(n)
+#SpaceComplexity:O(1)
+class Solution:
+    def maxSubArray(self, nums: list[int]) -> int:
+        curr_sum = nums[0]
+        best_sum = nums[0]
+        for x in nums[1:]:
+            curr_sum = max(x, curr_sum + x)
+            best_sum = max(best_sum, curr_sum)
+        return best_sum
+        
+        
