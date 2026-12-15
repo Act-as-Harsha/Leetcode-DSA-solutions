@@ -1,13 +1,12 @@
-
+# Time Complexity	O(n²)
+# Auxiliary Space	O(1)
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
         nums.sort()
         res = []
         n = len(nums)
-
         for i in range(n - 2):
             a = nums[i]
-
             if a > 0:
                 break
             if i > 0 and a == nums[i - 1]:
@@ -16,9 +15,7 @@ class Solution:
                 break
             if a + nums[n - 2] + nums[n - 1] < 0:
                 continue
-
             left, right = i + 1, n - 1
-
             while left < right:
                 total = a + nums[left] + nums[right]
 
